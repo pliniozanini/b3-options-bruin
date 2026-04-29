@@ -1,0 +1,16 @@
+{
+    "workbench.editorAssociations": {
+        "*.parquet": "duckdb.dataFileViewer",
+        "*.csv": "duckdb.dataFileViewer",
+        "*.tsv": "duckdb.dataFileViewer"
+    },
+    "duckdb.databases": [
+        {
+            "alias": "local",
+            "type": "file",
+            "path": "/opt/ciano-stack/b3-options-bruin/data/local.duckdb",
+            "attached": false
+        }
+    ],
+    "duckdb.defaultDatabase": "local"
+}

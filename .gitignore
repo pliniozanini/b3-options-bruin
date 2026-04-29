@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.duckdb
+data/raw_downloads/*
+data/extracted/*
+.DS_Store
+logs/runs
+logs/*.log
+*.py[cod]
+logs/queries
+.bruin.yml
