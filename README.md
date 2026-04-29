@@ -1,7 +1,5 @@
 # B3 Options Intelligence
 
-![Pipeline Validation](https://github.com/cianostack/b3-options-bruin/actions/workflows/validate.yml/badge.svg)
-
 A Bruin-powered end-of-day pipeline that transforms B3 COTAHIST files into ready-to-use monitoring marts for Brazilian listed options.
 
 ## What this solves
