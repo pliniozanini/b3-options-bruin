@@ -11,3 +11,4 @@ logs/*.log
 *.py[cod]
 logs/queries
 .bruin.yml
+mcp_duckdb_server.py

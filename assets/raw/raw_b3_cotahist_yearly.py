@@ -1,6 +1,13 @@
 """@bruin
 
 name: raw.raw_b3_cotahist_yearly
+description: 'Ingests yearly B3 COTAHIST historical files (full-year archives) into the raw layer for backfill. Parses fixed-width records with idempotent delete/reinsert logic.'
+tags:
+  - raw
+  - b3
+  - cotahist
+  - ingestion
+  - backfill
 connection: duckdb-default
 image: python:3.11
 

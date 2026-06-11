@@ -1,8 +1,13 @@
 /* @bruin
+
 name: marts.mart_option_strike_ladder
 type: duckdb.sql
-
-description: "Answers: how is volume distributed across different strike prices for a given underlying and expiration? Used to identify directional positioning and hedging clusters."
+description: 'Answers: how is volume distributed across different strike prices for a given underlying and expiration? Used to identify directional positioning and hedging clusters.'
+tags:
+  - options
+  - strike
+  - positioning
+  - b3
 
 materialization:
   type: table
@@ -14,34 +19,34 @@ depends:
 columns:
   - name: trade_date
     type: date
-    description: "Trading date."
+    description: Trading date.
     checks:
       - name: not_null
   - name: underlying_ticker
     type: varchar
-    description: "Underlying asset ticker."
+    description: Underlying asset ticker.
     checks:
       - name: not_null
   - name: expiration_date
     type: date
-    description: "Option expiration date."
+    description: Option expiration date.
     checks:
       - name: not_null
   - name: strike_price
     type: double
-    description: "Strike price of the option (R$)."
+    description: Strike price of the option (R$).
   - name: financial_volume
     type: double
-    description: "Aggregated financial volume (R$) for this strike across all option types. High concentration indicates market focus on this price level."
+    description: Aggregated financial volume (R$) for this strike across all option types. High concentration indicates market focus on this price level.
   - name: trade_count
     type: integer
-    description: "Total trade count for this strike."
+    description: Total trade count for this strike.
   - name: total_expiry_volume
     type: double
-    description: "Total financial volume (R$) for the entire expiration date. Used as denominator for share."
+    description: Total financial volume (R$) for the entire expiration date. Used as denominator for share.
   - name: strike_volume_share
     type: double
-    description: "Percentage of expiration volume concentrated at this strike. Identifies the dominant strikes."
+    description: Percentage of expiration volume concentrated at this strike. Identifies the dominant strikes.
 
 @bruin */
 

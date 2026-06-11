@@ -1,3 +1,5 @@
 pandas
 requests
-duckdb
+duckdb>=1.1.0
+scipy
+mcp

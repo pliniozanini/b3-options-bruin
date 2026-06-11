@@ -2,8 +2,12 @@
 
 name: staging.stg_b3_cotahist_all
 type: duckdb.sql
-
-description: "Answers: what is the canonical, deduplicated master record of all instruments traded on B3 across yearly and daily source files? Used to supply clean prices and asset classifications to downstream options models."
+description: 'Answers: what is the canonical, deduplicated master record of all instruments traded on B3 across yearly and daily source files? Used to supply clean prices and asset classifications to downstream options models.'
+tags:
+  - staging
+  - b3
+  - cotahist
+  - deduplication
 
 materialization:
   type: view
@@ -14,12 +18,12 @@ depends:
 
 columns:
   - name: row_id
-    description: "Deterministic unique identifier for each trade date and symbol."
+    description: Deterministic unique identifier for each trade date and symbol.
     checks:
       - name: unique
       - name: not_null
   - name: refdate
-    description: "Trading date."
+    description: Trading date.
     checks:
       - name: not_null
 

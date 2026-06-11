@@ -22,12 +22,12 @@ This project is designed for:
 ## Architecture
 ```text
 [B3 COTAHIST Files] ──> [Python Ingestion] ──> [Raw Layer (DuckDB)]
-                               │                     │
-                               │                     ▼
+                                │                     │
+                                │                     ▼
                         [Bruin Orchestration] ──> [SQL Modeling (DuckDB)]
-                               │                     │
-                               │                     ▼
-                               └─────────────> [Analytical Marts]
+                                │                     │
+                                │                     ▼
+                                └─────────────> [Analytical Marts] ──> [DuckDB MCP + Bruin MCP for AI Analysis]
 ```
 The pipeline uses **Bruin** for orchestration, **Python** for idempotent ingestion, **SQL** for analytical modeling, and **DuckDB** as the local-first analytical backend.
 
@@ -46,6 +46,13 @@ The pipeline uses **Bruin** for orchestration, **Python** for idempotent ingesti
     ```bash
     bruin run .
     ```
+3b.  **Setup AI analysis tools (optional but recommended)**:
+    The pipeline includes a DuckDB MCP server for natural-language analytics.
+    ```bash
+    chmod +x scripts/setup_mcp.sh
+    ./scripts/setup_mcp.sh
+    ```
+    Restart your AI assistant for the MCP to take effect.
 4.  **Run a single mart**:
     ```bash
     bruin run assets/marts/mart_option_unusual_activity.sql
@@ -86,6 +93,8 @@ A built-in Streamlit application is available for visual exploration of the mart
 | `mart_option_flow_regime` | Classifies activity relative to historical baseline. | `regime_label`, `vol_z_score`, `total_volume` |
 | `mart_option_strike_ladder` | Shows volume distribution across strikes. | `strike_price`, `strike_volume_share` |
 | `mart_option_walls` | Highlights dominant call and put strikes. | `call_wall_strike`, `put_wall_strike`, `dist_to_call_wall` |
+| `mart_option_greeks_iv` | Black-Scholes Greeks and IV surface. | `implied_vol`, `delta`, `gamma`, `theta`, `vega`, `rho` |
+| `mart_option_forward_vol` | Forward variance between adjacent expiries. | `forward_vol`, `iv_term_structure` |
 
 ## Daily monitoring workflow
 1.  **Initialize**: Run the daily pipeline to ingest the most recent B3 COTAHIST file.
@@ -105,13 +114,11 @@ Bruin is the ideal fit for this project because it allows us to combine procedur
 *   Outputs are **End-of-Day (EOD)** and based on the prior session only.
 *   Not suitable for intraday monitoring or execution decisions.
 *   Prices and strikes are unadjusted for corporate actions.
-*   No implied volatility or Greeks are currently provided.
 
 ## Roadmap
 *   **Streamlit monitoring layer**: Simple UI for visual exploration.
 *   **CI validation on push**: Automated pipeline checks via GitHub Actions.
 *   **Corporate actions integration**: Adjusted prices and strikes.
-*   **Implied Volatility layer**: Theoretical pricing and Greeks.
 
 ## Sample output (`marts.mart_option_unusual_activity`)
 | trade_date | underlying_ticker | option_symbol | option_type | expiration_date | strike_price | financial_volume | volume_spike_factor |

@@ -1,8 +1,13 @@
 /* @bruin
+
 name: marts.mart_option_liquidity_surface
 type: duckdb.sql
-
-description: "Answers: which parts of the option chain (by maturity and moneyness) have the most active liquidity and two-sided quotes? Used to find actionable execution zones."
+description: 'Answers: which parts of the option chain (by maturity and moneyness) have the most active liquidity and two-sided quotes? Used to find actionable execution zones.'
+tags:
+  - options
+  - liquidity
+  - moneyness
+  - b3
 
 materialization:
   type: table
@@ -15,32 +20,32 @@ depends:
 columns:
   - name: trade_date
     type: date
-    description: "Trading date."
+    description: Trading date.
     checks:
       - name: not_null
   - name: underlying_ticker
     type: varchar
-    description: "Underlying asset ticker."
+    description: Underlying asset ticker.
     checks:
       - name: not_null
   - name: expiry_bucket
     type: varchar
-    description: "Classification by days to expiration (e.g., FRONT, NEAR, MID, FAR). Helps identify term structure of liquidity."
+    description: Classification by days to expiration (e.g., FRONT, NEAR, MID, FAR). Helps identify term structure of liquidity.
   - name: moneyness_bucket
     type: varchar
-    description: "Classification by strike/spot ratio (e.g., ATM, OTM/ITM). Helps identify which strikes are most active."
+    description: Classification by strike/spot ratio (e.g., ATM, OTM/ITM). Helps identify which strikes are most active.
   - name: active_series
     type: integer
-    description: "Number of distinct option series in this expiry and moneyness bucket."
+    description: Number of distinct option series in this expiry and moneyness bucket.
   - name: total_financial_volume
     type: double
-    description: "Total financial volume (R$) in the bucket. Indicates where real money is flowing."
+    description: Total financial volume (R$) in the bucket. Indicates where real money is flowing.
   - name: total_trades
     type: integer
-    description: "Total number of trades in the bucket."
+    description: Total number of trades in the bucket.
   - name: quote_presence_rate
     type: double
-    description: "Ratio of series with both bid and ask prices present. Higher values indicate more actionable liquidity."
+    description: Ratio of series with both bid and ask prices present. Higher values indicate more actionable liquidity.
 
 @bruin */
 

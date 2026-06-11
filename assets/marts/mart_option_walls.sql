@@ -1,8 +1,13 @@
 /* @bruin
+
 name: marts.mart_option_walls
 type: duckdb.sql
-
-description: "Answers: what are the dominant call and put strikes by volume, and how far are they from the current spot price? Used to highlight potential technical support or resistance levels."
+description: 'Answers: what are the dominant call and put strikes by volume, and how far are they from the current spot price? Used to highlight potential technical support or resistance levels.'
+tags:
+  - options
+  - walls
+  - technical-analysis
+  - b3
 
 materialization:
   type: table
@@ -15,46 +20,46 @@ depends:
 columns:
   - name: trade_date
     type: date
-    description: "Trading date."
+    description: Trading date.
     checks:
       - name: not_null
   - name: underlying_ticker
     type: varchar
-    description: "Underlying asset ticker."
+    description: Underlying asset ticker.
     checks:
       - name: not_null
   - name: expiration_date
     type: date
-    description: "Option expiration date."
+    description: Option expiration date.
     checks:
       - name: not_null
   - name: spot_price
     type: double
-    description: "Close price of the underlying asset (R$) on the trade date."
+    description: Close price of the underlying asset (R$) on the trade date.
   - name: call_wall_strike
     type: double
-    description: "Strike price (R$) with highest call volume for this expiry. Note: heuristic based on volume concentration."
+    description: 'Strike price (R$) with highest call volume for this expiry. Note: heuristic based on volume concentration.'
   - name: call_wall_volume
     type: double
-    description: "Financial volume (R$) concentrated at the call wall strike."
+    description: Financial volume (R$) concentrated at the call wall strike.
   - name: put_wall_strike
     type: double
-    description: "Strike price (R$) with highest put volume for this expiry. Note: heuristic based on volume concentration."
+    description: 'Strike price (R$) with highest put volume for this expiry. Note: heuristic based on volume concentration.'
   - name: put_wall_volume
     type: double
-    description: "Financial volume (R$) concentrated at the put wall strike."
+    description: Financial volume (R$) concentrated at the put wall strike.
   - name: call_wall_dominance
     type: double
-    description: "Ratio of call wall volume to total expiry volume. Indicates how crowded the wall is."
+    description: Ratio of call wall volume to total expiry volume. Indicates how crowded the wall is.
   - name: put_wall_dominance
     type: double
-    description: "Ratio of put wall volume to total expiry volume."
+    description: Ratio of put wall volume to total expiry volume.
   - name: dist_to_call_wall
     type: double
-    description: "Percentage distance from spot price to the call wall. Small values suggest price may be testing the wall."
+    description: Percentage distance from spot price to the call wall. Small values suggest price may be testing the wall.
   - name: dist_to_put_wall
     type: double
-    description: "Percentage distance from spot price to the put wall."
+    description: Percentage distance from spot price to the put wall.
 
 @bruin */
 

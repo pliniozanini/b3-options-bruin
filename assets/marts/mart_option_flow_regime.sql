@@ -1,8 +1,13 @@
 /* @bruin
+
 name: marts.mart_option_flow_regime
 type: duckdb.sql
-
-description: "Answers: is this underlying's option activity elevated, declining, or stable relative to its own trailing history? Used to provide context for daily flow signals."
+description: 'Answers: is this underlying''s option activity elevated, declining, or stable relative to its own trailing history? Used to provide context for daily flow signals.'
+tags:
+  - options
+  - flow-regime
+  - monitoring
+  - b3
 
 materialization:
   type: table
@@ -14,38 +19,38 @@ depends:
 columns:
   - name: trade_date
     type: date
-    description: "Trading date."
+    description: Trading date.
     checks:
       - name: not_null
   - name: underlying_ticker
     type: varchar
-    description: "Underlying asset ticker."
+    description: Underlying asset ticker.
     checks:
       - name: not_null
   - name: total_volume
     type: double
-    description: "Total financial volume (R$) across all option contracts for this underlying on this date."
+    description: Total financial volume (R$) across all option contracts for this underlying on this date.
   - name: total_trades
     type: integer
-    description: "Total number of trades across all options for this underlying."
+    description: Total number of trades across all options for this underlying.
   - name: call_volume
     type: double
-    description: "Total financial volume (R$) of CALL options."
+    description: Total financial volume (R$) of CALL options.
   - name: put_volume
     type: double
-    description: "Total financial volume (R$) of PUT options."
+    description: Total financial volume (R$) of PUT options.
   - name: avg_vol_20d
     type: double
-    description: "20-day trailing average of total financial volume (R$). Used as the baseline for regime classification."
+    description: 20-day trailing average of total financial volume (R$). Used as the baseline for regime classification.
   - name: vol_z_score
     type: double
-    description: "Z-score of today's volume relative to the 20-day average. Note: statistical heuristic, not an investment signal."
+    description: 'Z-score of today''s volume relative to the 20-day average. Note: statistical heuristic, not an investment signal.'
   - name: regime_label
     type: varchar
-    description: "Classification of the day's activity level (SHOCK, ACCELERATING, STABLE, FADING) based on Z-score thresholds. Note: heuristic classification model."
+    description: 'Classification of the day''s activity level (SHOCK, ACCELERATING, STABLE, FADING) based on Z-score thresholds. Note: heuristic classification model.'
   - name: pcr_financial
     type: double
-    description: "Put/Call ratio based on financial volume."
+    description: Put/Call ratio based on financial volume.
 
 @bruin */
 

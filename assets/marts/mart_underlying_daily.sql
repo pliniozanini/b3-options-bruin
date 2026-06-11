@@ -2,9 +2,13 @@
 
 name: marts.mart_underlying_daily
 type: duckdb.sql
+description: 'Answers: which underlying names had the highest option activity, and did the activity spike unusually compared to their own recent history? Used to rank names for morning scans.'
+tags:
+  - options
+  - underlying
+  - monitoring
+  - b3
 connection: duckdb-default
-
-description: "Answers: which underlying names had the highest option activity, and did the activity spike unusually compared to their own recent history? Used to rank names for morning scans."
 
 materialization:
   type: view
@@ -19,29 +23,29 @@ secrets:
 columns:
   - name: trade_date
     type: date
-    description: "Trading date."
+    description: Trading date.
     checks:
       - name: not_null
   - name: underlying_ticker
     type: varchar
-    description: "Underlying asset ticker."
+    description: Underlying asset ticker.
     checks:
       - name: not_null
   - name: active_series_count
     type: integer
-    description: "Count of distinct option contracts that traded for this underlying. High values indicate broad chain participation."
+    description: Count of distinct option contracts that traded for this underlying. High values indicate broad chain participation.
   - name: total_financial_volume
     type: double
-    description: "Sum of financial volume (R$) across all option contracts for this underlying on this date. Used to rank names by options market participation."
+    description: Sum of financial volume (R$) across all option contracts for this underlying on this date. Used to rank names by options market participation.
   - name: pcr_volume
     type: double
-    description: "Put/Call ratio based on financial volume. Values above 1 indicate more money flowing into puts than calls."
+    description: Put/Call ratio based on financial volume. Values above 1 indicate more money flowing into puts than calls.
   - name: composite_volume_spike
     type: double
-    description: "Ratio of total underlying option volume vs its 10-day trailing average. Values >2 indicate unusual aggregate activity. Note: heuristic signal based on trailing averages, not an investment signal."
+    description: 'Ratio of total underlying option volume vs its 10-day trailing average. Values >2 indicate unusual aggregate activity. Note: heuristic signal based on trailing averages, not an investment signal.'
   - name: pcr_volatility_divergence
     type: double
-    description: "Ratio of current PCR vs its 10-day trailing average. High values indicate a sudden bearish shift. Note: heuristic signal based on trailing averages."
+    description: 'Ratio of current PCR vs its 10-day trailing average. High values indicate a sudden bearish shift. Note: heuristic signal based on trailing averages.'
 
 @bruin */
 

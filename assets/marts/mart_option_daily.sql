@@ -2,9 +2,12 @@
 
 name: marts.mart_option_daily
 type: duckdb.sql
+description: 'Answers: what are the specific prices, volumes, and bid/ask quotes for every listed option contract that traded today? Used as the base granular contract table.'
+tags:
+  - options
+  - daily
+  - b3
 connection: duckdb-default
-
-description: "Answers: what are the specific prices, volumes, and bid/ask quotes for every listed option contract that traded today? Used as the base granular contract table."
 
 materialization:
   type: table
@@ -20,20 +23,20 @@ secrets:
 columns:
   - name: trade_date
     type: date
-    description: "Trading date of the option contract."
+    description: Trading date of the option contract.
     checks:
       - name: not_null
   - name: underlying_ticker
     type: varchar
-    description: "Underlying stock or asset prefix (e.g., PETR4, VALE3) for the option."
+    description: Underlying stock or asset prefix (e.g., PETR4, VALE3) for the option.
   - name: option_symbol
     type: varchar
-    description: "Exact B3 option ticker symbol (e.g., PETRA315)."
+    description: Exact B3 option ticker symbol (e.g., PETRA315).
     checks:
       - name: not_null
   - name: option_type
     type: varchar
-    description: "Option right type: CALL or PUT."
+    description: 'Option right type: CALL or PUT.'
     checks:
       - name: not_null
 

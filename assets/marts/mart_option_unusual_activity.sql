@@ -2,9 +2,13 @@
 
 name: marts.mart_option_unusual_activity
 type: duckdb.sql
+description: 'Answers: which specific option contracts traded with significantly higher volume or trade count than their normal baseline? Used to screen for potential unusual flow.'
+tags:
+  - options
+  - unusual-activity
+  - monitoring
+  - b3
 connection: duckdb-default
-
-description: "Answers: which specific option contracts traded with significantly higher volume or trade count than their normal baseline? Used to screen for potential unusual flow."
 
 materialization:
   type: table
@@ -20,41 +24,41 @@ secrets:
 columns:
   - name: trade_date
     type: DATE
-    description: "Trading date."
+    description: Trading date.
     checks:
       - name: not_null
   - name: option_symbol
     type: VARCHAR
-    description: "Exact B3 option ticker symbol."
+    description: Exact B3 option ticker symbol.
     checks:
       - name: not_null
   - name: volume_spike_factor
     type: DOUBLE
-    description: "Ratio of current volume to trailing 10-day average. Values >3 are flagged as unusual. Note: this is a heuristic based on volume concentration, not a predictive model."
+    description: 'Ratio of current volume to trailing 10-day average. Values >3 are flagged as unusual. Note: this is a heuristic based on volume concentration, not a predictive model.'
   - name: expiration_date
     type: DATE
-    description: "Option expiration date."
+    description: Option expiration date.
   - name: strike_price
     type: FLOAT
-    description: "Strike price of the option contract (R$)."
+    description: Strike price of the option contract (R$).
   - name: underlying_ticker
     type: VARCHAR
-    description: "Underlying asset ticker."
+    description: Underlying asset ticker.
   - name: option_type
     type: VARCHAR
-    description: "CALL or PUT."
+    description: CALL or PUT.
   - name: financial_volume
     type: FLOAT
-    description: "Total financial volume (R$) for the contract on this date."
+    description: Total financial volume (R$) for the contract on this date.
   - name: trade_count
     type: INTEGER
-    description: "Total number of distinct trades for the contract."
+    description: Total number of distinct trades for the contract.
   - name: close_price
     type: FLOAT
-    description: "Closing price of the option contract (R$)."
+    description: Closing price of the option contract (R$).
   - name: trade_spike_factor
     type: DOUBLE
-    description: "Ratio of current trade count to trailing 10-day average. Note: heuristic signal based on trailing averages."
+    description: 'Ratio of current trade count to trailing 10-day average. Note: heuristic signal based on trailing averages.'
 
 @bruin */
 

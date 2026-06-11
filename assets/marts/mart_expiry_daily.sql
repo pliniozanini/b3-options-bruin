@@ -2,9 +2,13 @@
 
 name: marts.mart_expiry_daily
 type: duckdb.sql
+description: 'Answers: where is the options volume concentrated across different expiration dates for each underlying? Used to identify rollover pressure and front-month crowding.'
+tags:
+  - options
+  - expiry
+  - monitoring
+  - b3
 connection: duckdb-default
-
-description: "Answers: where is the options volume concentrated across different expiration dates for each underlying? Used to identify rollover pressure and front-month crowding."
 
 materialization:
   type: table
@@ -20,43 +24,43 @@ secrets:
 columns:
   - name: trade_date
     type: date
-    description: "Trading date."
+    description: Trading date.
     checks:
       - name: not_null
   - name: underlying_ticker
     type: varchar
-    description: "Underlying asset ticker."
+    description: Underlying asset ticker.
     checks:
       - name: not_null
   - name: expiration_date
     type: date
-    description: "Option expiration date (maturity_date). Used to bucket activity by maturity."
+    description: Option expiration date (maturity_date). Used to bucket activity by maturity.
     checks:
       - name: not_null
   - name: days_to_expiration
     type: integer
-    description: "Calendar days remaining until expiration. Values below 10 typically indicate front-month rollover."
+    description: Calendar days remaining until expiration. Values below 10 typically indicate front-month rollover.
   - name: option_series_count
     type: integer
-    description: "Number of active option series for this expiration. Indicates breadth of trading."
+    description: Number of active option series for this expiration. Indicates breadth of trading.
   - name: call_series_count
     type: integer
-    description: "Number of active CALL series for this expiration."
+    description: Number of active CALL series for this expiration.
   - name: put_series_count
     type: integer
-    description: "Number of active PUT series for this expiration."
+    description: Number of active PUT series for this expiration.
   - name: total_trade_count
     type: integer
-    description: "Total number of trades across all series for this expiration."
+    description: Total number of trades across all series for this expiration.
   - name: total_traded_quantity
     type: integer
-    description: "Total contracts traded for this expiration."
+    description: Total contracts traded for this expiration.
   - name: total_financial_volume
     type: double
-    description: "Total financial volume (R$) across all series for this expiration. High volume indicates focus on this maturity."
+    description: Total financial volume (R$) across all series for this expiration. High volume indicates focus on this maturity.
   - name: max_contract_volume
     type: double
-    description: "Highest single-contract volume for this expiration. High ratio of max to total indicates single-contract crowding."
+    description: Highest single-contract volume for this expiration. High ratio of max to total indicates single-contract crowding.
 
 @bruin */
 

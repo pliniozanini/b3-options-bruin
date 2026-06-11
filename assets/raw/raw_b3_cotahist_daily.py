@@ -1,6 +1,13 @@
 """@bruin
 
 name: raw.raw_b3_cotahist_daily
+description: 'Ingests the daily B3 COTAHIST file for the most recent trading session. Downloads ZIP, parses fixed-width records, and idempotently loads into DuckDB.'
+tags:
+  - raw
+  - b3
+  - cotahist
+  - ingestion
+  - daily
 connection: duckdb-default
 
 depends:
